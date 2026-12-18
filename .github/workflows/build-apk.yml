@@ -1,9 +1,10 @@
+
 name: Build Tongits Friends APK
 
 on:
   push:
     paths:
-      - "TongitsFriends_Android_V89_Studio_Project.zip"
+      - "TongitsFriends_Android_V90_Studio_Project.zip"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 
@@ -32,7 +33,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir android-project
-          unzip -q TongitsFriends_Android_V89_Studio_Project.zip -d android-project
+          unzip -q TongitsFriends_Android_V90_Studio_Project.zip -d android-project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -40,13 +41,12 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build debug APK
-        working-directory: android-project/TongitsFriends_Android_V89
+        working-directory: android-project/TongitsFriends_Android_V90
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TongitsFriends-V89-APK
-          path: android-project/TongitsFriends_Android_V89/app/build/outputs/apk/debug/app-debug.apk
+          name: TongitsFriends-V90-APK
+          path: android-project/TongitsFriends_Android_V90/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
